@@ -1,7 +1,7 @@
 {
   "name": "antares-jira",
-  "version": "0.1.2",
-  "description": "Create, verify or update Antares Jira tickets using the Jira REST API, from a chat spec or a Confluence page.",
+  "version": "0.2.0",
+  "description": "Prepare Jira tickets and Simu sprint reviews using Jira and Confluence APIs.",
   "author": {
     "name": "RTE",
     "url": "https://www.rte-france.com"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/AntaresSimulatorTeam/Antares-AI-Plugins",
   "repository": "https://github.com/AntaresSimulatorTeam/Antares-AI-Plugins",
   "license": "MPL-2.0",
-  "keywords": ["antares", "jira", "tickets"]
+  "keywords": ["antares", "jira", "tickets", "sprint-review"]
 }

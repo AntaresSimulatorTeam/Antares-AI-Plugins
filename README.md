@@ -17,6 +17,7 @@ read-only by default and ask before changing a study; Jira ticket creation requi
 | `antares-simulator` | `study-metadata` | Read a study's caption, author, version and dates, or rename it |
 | `antares-context` | `antares-context` | Find out what each Antares product does and which repository holds what |
 | `antares-jira` | `creer-ou-modifier-tickets-jira` | Create, verify or update Antares Jira tickets after confirmation, from a chat spec or a Confluence page |
+| `antares-jira` | `preparer-revue-sprint-simu` | Prepare a Simu sprint review and publish its Confluence page after confirmation |
 | `antares-product` | `andromede-product-owner` | Brainstorm, specify, prioritise or assess the cross-repo impact of work on the Andromede / Antares ecosystem |
 
 Each skill is self-contained: it carries all the context it needs in its own folder. `antares-context` only holds
@@ -86,6 +87,7 @@ gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-simulat
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-simulator/skills/study-metadata --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-context/skills/antares-context --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-jira/skills/creer-ou-modifier-tickets-jira --agent copilot --scope project
+gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-jira/skills/preparer-revue-sprint-simu --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-product/skills/andromede-product-owner --agent copilot --scope project
 ```
 
@@ -112,6 +114,7 @@ plugins/
   antares-jira/
     .claude-plugin/plugin.json
     skills/creer-ou-modifier-tickets-jira/SKILL.md + references/ and scripts/
+    skills/preparer-revue-sprint-simu/SKILL.md + scripts/ and tests/
   antares-product/
     .claude-plugin/plugin.json
     skills/andromede-product-owner/SKILL.md + references/ (map, contracts, versions, vision, spec lens, GEMS)
