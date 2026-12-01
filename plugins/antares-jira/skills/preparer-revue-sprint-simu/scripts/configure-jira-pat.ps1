@@ -145,6 +145,7 @@ try {
         -Method Get `
         -Headers $headers `
         -TimeoutSec 30 `
+        -MaximumRedirection 0 `
         -ErrorAction Stop
 
     if ([string]::IsNullOrWhiteSpace($user.name) -and

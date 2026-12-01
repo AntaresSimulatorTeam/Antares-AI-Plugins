@@ -90,7 +90,8 @@ function Invoke-JiraReadOnlyGet {
         if ($_.Exception.Response -and $_.Exception.Response.StatusCode) {
             $statusCode = [int]$_.Exception.Response.StatusCode
         }
-        if ([string]::IsNullOrWhiteSpace($responseBody) -and $_.Exception.Response) {
+        if ([string]::IsNullOrWhiteSpace($responseBody) -and
+            $_.Exception.Response -is [System.Net.HttpWebResponse]) {
             $responseStream = $_.Exception.Response.GetResponseStream()
             if ($responseStream) {
                 $reader = New-Object System.IO.StreamReader($responseStream)
