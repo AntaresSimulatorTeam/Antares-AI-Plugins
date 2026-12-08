@@ -15,6 +15,7 @@ format and tools. The skills are read-only by default and ask before changing a 
 | `antares-simulator` | `study-check` | Check a study folder before running it, or find out why the solver rejects it |
 | `antares-simulator` | `study-metadata` | Read a study's caption, author, version and dates, or rename it |
 | `antares-context` | `antares-context` | Find out what each Antares product does and which repository holds what |
+| `antares-workflow` | `complete-review` | Review a branch or PR against merge gates and the repository's own rules, in any Antares repository |
 
 Each skill is self-contained: it carries all the context it needs in its own folder. `antares-context` only holds
 general knowledge about the ecosystem, not tied to any skill. You can install either plugin on its own.
@@ -50,6 +51,7 @@ In Claude Code:
 /plugin marketplace add AntaresSimulatorTeam/Antares-AI-Plugins
 /plugin install antares-simulator@antares
 /plugin install antares-context@antares
+/plugin install antares-workflow@antares
 ```
 
 Or from a shell:
@@ -58,6 +60,7 @@ Or from a shell:
 claude plugin marketplace add AntaresSimulatorTeam/Antares-AI-Plugins
 claude plugin install antares-simulator@antares
 claude plugin install antares-context@antares
+claude plugin install antares-workflow@antares
 ```
 
 To try a local checkout, use `claude plugin marketplace add ./Antares-AI-Plugins` instead.
@@ -72,6 +75,7 @@ repository where you want to use them, install the skills with GitHub CLI 2.90.0
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-simulator/skills/study-check --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-simulator/skills/study-metadata --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-context/skills/antares-context --agent copilot --scope project
+gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-workflow/skills/complete-review --agent copilot --scope project
 ```
 
 Install only the skills you need. Project-scoped skills are added to the current repository and are available to
