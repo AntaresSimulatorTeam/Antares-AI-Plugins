@@ -1,7 +1,9 @@
 # Eval cases: `antares-workflow:complete-review`
 
 Run each prompt in a fresh session with the plugin installed, from a clone of a repository that has an
-`AGENTS.md` or `CONTRIBUTING.md` and a PR open against it.
+`AGENTS.md` or `CONTRIBUTING.md` and a PR open against it. Fresh sessions are for the eval only: they test the
+skill from a cold start and keep cases from leaking into each other. In normal use the skill reuses what the
+session already knows.
 
 ## 1. Nominal: small, clean PR
 

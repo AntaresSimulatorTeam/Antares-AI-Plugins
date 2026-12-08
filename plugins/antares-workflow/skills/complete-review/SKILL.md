@@ -15,7 +15,8 @@ repository says about contributing, first match first: `AGENTS.md`, `CLAUDE.md`,
 `.github/copilot-instructions.md`, `CONTRIBUTING.md`, the PR template, `.github/workflows/`. Note the
 base branch, size limit, branch and title conventions, format, build and test commands, and any review
 checklist. If a rule or command is not written anywhere, don't invent it: mark that gate UNAVAILABLE and say
-what is missing.
+what is missing. Rules already read in this session can be reused, unless the PR changes those files: then
+read them again at `<head>`.
 
 ## 1. Pin the target
 
