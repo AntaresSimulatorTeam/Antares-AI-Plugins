@@ -16,6 +16,7 @@ format and tools. The skills are read-only by default and ask before changing a 
 | `antares-simulator` | `study-metadata` | Read a study's caption, author, version and dates, or rename it |
 | `antares-context` | `antares-context` | Find out what each Antares product does and which repository holds what |
 | `antares-workflow` | `complete-review` | Review a branch or PR against merge gates and the repository's own rules, in any Antares repository |
+| `antares-workflow` | `prepare-pr` | Keep a change small and pass the repository's gates before opening a PR |
 
 Each skill is self-contained: it carries all the context it needs in its own folder. `antares-context` only holds
 general knowledge about the ecosystem, not tied to any skill. You can install either plugin on its own.

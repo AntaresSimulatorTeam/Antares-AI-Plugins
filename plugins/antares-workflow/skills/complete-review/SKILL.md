@@ -68,8 +68,3 @@ Severity: **HIGH** (wrong results, undefined behaviour, weakened test, failing h
 
 If asked to post: one GitHub review (`gh api repos/<o>/<r>/pulls/<n>/reviews`, `event: COMMENT`,
 `commit_id: <head>`), with inline comments only on lines inside the diff hunks.
-
-## Writing a PR (not only reviewing one)
-
-When the user is preparing a change instead of asking for a review, read
-[references/pr-principles.md](references/pr-principles.md) and apply it.
