@@ -110,7 +110,8 @@ that Claude can load when a request matches. Put an agent definition at
 plugin ships an agent yet, so there is no `agents/` folder in the tree above.
 
 Evals are different: `evals/<skill-name>/cases.md` contains prompts and expected behaviour for checking a skill.
-These cases are for evaluation, not plugin components, and are not installed with a plugin.
+These cases are for evaluation, not plugin components, and are not installed with a plugin. See
+[evals/README.md](evals/README.md) for how to run them.
 
 Skills must sit directly under `skills/<skill-name>/SKILL.md`. Claude Code does not discover skills in deeper
 folders.
