@@ -26,6 +26,19 @@
       "description": "Repository-independent PR workflow: small PRs, merge gates and a verified pre-merge review.",
       "category": "development",
       "tags": ["antares", "pull-request", "code-review", "workflow"]
+    },
+      "name": "antares-jira",
+      "source": "./plugins/antares-jira",
+      "description": "Prepare Jira tickets and Simu sprint reviews using Jira and Confluence APIs.",
+      "category": "productivity",
+      "tags": ["antares", "jira", "tickets"]
+    },
+    {
+      "name": "antares-product",
+      "source": "./plugins/antares-product",
+      "description": "Product-owner lens for the Andromede / Antares ecosystem: cross-repo impact, contracts, versions, vision and spec templates.",
+      "category": "productivity",
+      "tags": ["antares", "andromede", "gems", "product-owner", "roadmap"]
     }
   ]
 }
