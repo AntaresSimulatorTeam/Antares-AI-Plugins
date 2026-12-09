@@ -59,12 +59,14 @@ Severity: **HIGH** (wrong results, undefined behaviour, weakened test, failing h
 ## 5. Report
 
 1. Verdict, plus one sentence. Failures take precedence:
-   - any hard gate FAIL or HIGH finding: *not ready*; other findings to fix: *ready after fixes*;
+   - any hard gate FAIL or HIGH finding: *not ready*;
    - otherwise, if a hard gate is UNAVAILABLE: *readiness unverified (<gates>)*;
-   - *ready* only when every hard gate is PASS or N/A.
+   - otherwise, if findings remain to fix: *ready after fixes*;
+   - *ready* only when every hard gate is PASS or N/A and no findings remain to fix.
 2. Gate table at `<head>`.
 3. Findings, most severe first: `file:line — [severity] claim — suggested fix`.
 4. Open questions for the author.
 
-If asked to post: one GitHub review (`gh api repos/<o>/<r>/pulls/<n>/reviews`, `event: COMMENT`,
+If asked to post, first show the proposed review and wait for the user's confirmation. Only after confirmation,
+post one GitHub review (`gh api repos/<o>/<r>/pulls/<n>/reviews`, `event: COMMENT`,
 `commit_id: <head>`), with inline comments only on lines inside the diff hunks.
