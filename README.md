@@ -16,6 +16,8 @@ read-only by default and ask before changing a study; Jira ticket creation requi
 | `antares-simulator` | `study-check` | Check a study folder before running it, or find out why the solver rejects it |
 | `antares-simulator` | `study-metadata` | Read a study's caption, author, version and dates, or rename it |
 | `antares-context` | `antares-context` | Find out what each Antares product does and which repository holds what |
+| `antares-workflow` | `complete-review` | Review a branch or PR against merge gates and the repository's own rules, in any Antares repository |
+| `antares-workflow` | `prepare-pr` | Keep a change small and pass the repository's gates before opening a PR |
 | `antares-jira` | `creer-ou-modifier-tickets-jira` | Create, verify or update Antares Jira tickets after confirmation, from a chat spec or a Confluence page |
 | `antares-jira` | `preparer-revue-sprint-simu` | Prepare a Simu sprint review and publish its Confluence page after confirmation |
 | `antares-product` | `andromede-product-owner` | Brainstorm, specify, prioritise or assess the cross-repo impact of work on the Andromede / Antares ecosystem |
@@ -60,6 +62,7 @@ In Claude Code:
 /plugin marketplace add AntaresSimulatorTeam/Antares-AI-Plugins
 /plugin install antares-simulator@antares
 /plugin install antares-context@antares
+/plugin install antares-workflow@antares
 /plugin install antares-jira@antares
 /plugin install antares-product@antares
 ```
@@ -70,6 +73,7 @@ Or from a shell:
 claude plugin marketplace add AntaresSimulatorTeam/Antares-AI-Plugins
 claude plugin install antares-simulator@antares
 claude plugin install antares-context@antares
+claude plugin install antares-workflow@antares
 claude plugin install antares-jira@antares
 claude plugin install antares-product@antares
 ```
@@ -86,6 +90,7 @@ repository where you want to use them, install the skills with GitHub CLI 2.90.0
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-simulator/skills/study-check --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-simulator/skills/study-metadata --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-context/skills/antares-context --agent copilot --scope project
+gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-workflow/skills/complete-review --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-jira/skills/creer-ou-modifier-tickets-jira --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-jira/skills/preparer-revue-sprint-simu --agent copilot --scope project
 gh skill install AntaresSimulatorTeam/Antares-AI-Plugins plugins/antares-product/skills/andromede-product-owner --agent copilot --scope project
@@ -133,7 +138,8 @@ that Claude can load when a request matches. Put an agent definition at
 plugin ships an agent yet, so there is no `agents/` folder in the tree above.
 
 Evals are different: `evals/<skill-name>/cases.md` contains prompts and expected behaviour for checking a skill.
-These cases are for evaluation, not plugin components, and are not installed with a plugin.
+These cases are for evaluation, not plugin components, and are not installed with a plugin. See
+[evals/README.md](evals/README.md) for how to run them.
 
 Skills must sit directly under `skills/<skill-name>/SKILL.md`. Claude Code does not discover skills in deeper
 folders.

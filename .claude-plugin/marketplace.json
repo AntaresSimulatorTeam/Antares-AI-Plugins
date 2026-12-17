@@ -21,6 +21,12 @@
       "tags": ["antares", "ecosystem", "gems", "xpansion", "antares-web"]
     },
     {
+      "name": "antares-workflow",
+      "source": "./plugins/antares-workflow",
+      "description": "Repository-independent PR workflow: small PRs, merge gates and a verified pre-merge review.",
+      "category": "development",
+      "tags": ["antares", "pull-request", "code-review", "workflow"]
+    },
       "name": "antares-jira",
       "source": "./plugins/antares-jira",
       "description": "Prepare Jira tickets and Simu sprint reviews using Jira and Confluence APIs.",

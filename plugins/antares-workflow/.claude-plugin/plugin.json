@@ -1,0 +1,13 @@
+{
+  "name": "antares-workflow",
+  "version": "0.1.0",
+  "description": "Repository-independent pull request workflow for Antares repositories: small PRs, merge gates and a verified pre-merge review.",
+  "author": {
+    "name": "RTE",
+    "url": "https://www.rte-france.com"
+  },
+  "homepage": "https://github.com/AntaresSimulatorTeam/Antares-AI-Plugins",
+  "repository": "https://github.com/AntaresSimulatorTeam/Antares-AI-Plugins",
+  "license": "MPL-2.0",
+  "keywords": ["antares", "pull-request", "code-review", "workflow"]
+}
