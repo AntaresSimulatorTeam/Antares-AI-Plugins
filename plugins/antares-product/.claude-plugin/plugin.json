@@ -1,6 +1,6 @@
 {
   "name": "antares-product",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Product-owner lens for the Andromede / Antares ecosystem: cross-repo impact, contracts, versions, vision and spec templates.",
   "author": {
     "name": "RTE",

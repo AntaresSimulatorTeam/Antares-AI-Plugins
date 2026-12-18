@@ -104,9 +104,10 @@ A repo with no Jira component of its own: name the team above, and ask for the c
 ### antares_craft: Python API for Antares studies
 - Role: Python library (PyPI `antares_craft`) to read and edit studies **locally or on an Antares Web server** (one
   object model, mirrors Web naming), variants on Web, launch simulations, read outputs, generate availability time
-  series, configure Xpansion.
-- GEMS / hybrid support: **none** in releases or on `main` (grep, 2026-11-25). antares-doc lists "GEMS usable with
-  Antares Craft and Antares Web" as in progress, so this is a known gap.
+  series, configure and run Xpansion.
+- GEMS / hybrid support: reading GEMS views from outputs is in progress (`versions.md`); no GEMS inputs (grep,
+  2026-12-17). antares-doc lists "GEMS usable with Antares Craft and Antares Web" as in progress, so this is a known
+  gap.
 
 ### AntaREST: Antares Web
 - Role: web API + React UI over Antares studies: study ids and HTTP API, matrix storage, **variant manager**

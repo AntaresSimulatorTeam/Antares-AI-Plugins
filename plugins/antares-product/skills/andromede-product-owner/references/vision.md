@@ -50,8 +50,8 @@ Current state per repo is in `ecosystem-map.md`; this section keeps only the dir
   `TimeSeriesVariablesDesign.md`, `Expose_cpp_API.md`); still extending the legacy model.
 - **GemsPy**: reference for prototyping new language features.
 - **ViewsBuilder**: prototype becoming the standard output and metrics layer for GEMS.
-- **Interfaces and generation**: no announced GEMS path for craft or datamanager (to verify with Plateforme and
-  Pegase teams); see tension 4.
+- **Interfaces and generation**: craft has started with GEMS output views; no announced GEMS input path for craft or
+  datamanager (to verify with Plateforme and Pegase teams); see tension 4.
 
 ## Structural tensions to surface in every strategic discussion (interpretation)
 
@@ -62,10 +62,11 @@ Current state per repo is in `ecosystem-map.md`; this section keeps only the dir
    (prototype) or Simulator-first (production need). Keep `COMPATIBILITY.md` truthful.
 3. **Hybrid constraints vs language ambitions.** Cross-scenario operators and custom horizons collide with the
    hybrid check (`ecosystem-map.md`). Clarify the target: hybrid, modeler or both.
-4. **Uneven tooling.** Web now handles GEMS end to end on the back-end side, but craft (and therefore the
-   datamanager generator) and Xpansion's study-side tooling remain legacy-only. Scripted and generated studies
-   cannot use GEMS through the supported Python API. Each GEMS feature should state its tooling story per interface
-   (even "not yet"), and the GEMS "graphical interface" roadmap item should be reconciled with what Web ships.
+4. **Uneven tooling.** Web now handles GEMS end to end on the back-end side, but craft (and therefore the datamanager
+   generator) and Xpansion's study-side tooling remain legacy-only on inputs (craft only starts reading GEMS views).
+   Scripted and generated studies cannot use GEMS through the supported Python API. Each GEMS feature should state its
+   tooling story per interface (even "not yet"), and the GEMS "graphical interface" roadmap item should be reconciled
+   with what Web ships.
 5. **Outputs fragmentation.** Legacy outputs, simulation tables (two on-disk layouts: Simulator and GemsPy),
    Xpansion outputs, views: avoid N post-processing stacks. Prefer contract-level convergence (simulation table +
    views).

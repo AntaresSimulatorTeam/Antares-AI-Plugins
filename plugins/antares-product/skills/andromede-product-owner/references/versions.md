@@ -5,7 +5,8 @@ contracts, roadmap delivery status and known lags. Other reference files point h
 refresh only touches this file.
 
 Read on 2026-11-25 from each repo's **remote default branch**, plus release branches where stated. Re-check with the
-status script (SKILL.md Step 0) and the file named in the last column; repo files win on conflict.
+status script (SKILL.md Step 0) and the file named in the last column; repo files win on conflict. The antares_craft
+rows were refreshed on 2026-12-17.
 
 ## Releases and work in progress
 
@@ -17,7 +18,7 @@ status script (SKILL.md Step 0) and the file named in the last column; repo file
 | GEMS-ViewsBuilder (`main`) | v0.1.1 (2026-10-30) | `main` already pins `gemspy==0.4.0`; `docs/CHANGELOG.md` is still a stub | `pyproject.toml`, git log |
 | Antares_Simulator (`develop`) | 10.2.0 (2026-10-02); 9.3.13 (2026-11-17, maintenance) | **10.3.0-rc4** (2026-11-18, branch `release/10.3.x`); `develop` CMake reads 10.3.0 | 10.3 notes: `docs/developer-guide/CHANGELOG.md` **on `release/10.3.x`** (the `develop` copy has no 10.3 section yet); `docs/reference/migration-guides.md` |
 | antares-xpansion (`develop`) | 1.9.0 (2026-06-29) | **1.10.0-rc2** (2026-11-18, branch `release/1.10.x`): robust resume, skeleton subproblem mode, micro-iterations config file, Simulator 10.2.0. `develop` CMake and changelog still read 1.8.0 | `docs/overview/CHANGELOG.md` on the release branch |
-| antares_craft (`main`) | 0.17.1 (2026-09-15) | Unreleased on `main`: Simulator 10.2 support except districts and reserves (#443), district model (#444, #447), **breaking**: output reading drops `id` files (#448) | `docs/CHANGELOG.md`, git log |
+| antares_craft (`main`) | v0.21.0 (2026-12-10) | GEMS output reading (#462-#464): an output with a `views/` folder is read as `GemsOutput` (`get_views()`); legacy reading moves to `AntaresOutput` | `docs/CHANGELOG.md`, git log |
 | AntaREST (`dev`) | v2.37.0 (changelog dated 2026-11-25) | - | `docs/CHANGELOG.md` |
 | antares-launcher (`main`) | v1.6.0 (2026-07-28) | one commit since (job ID in the `squeue` format) | `CHANGES.md` |
 | antares-doc (`master`) | not released; last change 2026-11-04 | release notes reach Antares Web v2.36 (none for Simulator 10.2, Xpansion 1.9 / 1.10, Web 2.37); the Xpansion changelog link points to `docs/changelog/CHANGELOG.md` (actual: `docs/overview/CHANGELOG.md`); the roadmap page (2026-06-04) still lists reserves and Parquet outputs as in progress | `docs/overview/changelogs.md` |
@@ -37,8 +38,8 @@ status script (SKILL.md Step 0) and the file named in the last column; repo file
 | Simulator used by Xpansion | `antares-xpansion/antares-version.json` (develop and `release/1.10.x`) | 10.2.0; or-tools-rte 9.13-rte1.3 | 10.3 in release candidate |
 | Launcher used by Web | `AntaREST/pyproject.toml` | `antares-launcher==1.6.0` | none |
 | Study versions in Web | `AntaREST/antarest/study/model.py` | new studies default to 10.2; 10.3 is declared (ramp parameters require 10.3) | 10.3 not released |
-| Web version in craft CI | `antares_craft/.github/workflows/coverage.yml` | v2.36.0 on `main` (0.17.1 was tested with 2.34.0) | Web at 2.37.0 |
-| Craft used by datamanager-generator | `antares-datamanager-generator/requirements.txt` | `antares-craft~=0.17.0` | the next craft minor, with the breaking #448, needs a pin bump |
+| Web version in craft CI | `antares_craft/.github/workflows/coverage.yml` | v2.37.0 | none (Web at 2.37.0) |
+| Craft used by datamanager-generator | `antares-datamanager-generator/requirements.txt` | `antares-craft~=0.20.1` | 0.21.0 released |
 | antares-study-version | AntaREST and craft `pyproject.toml`; generator `requirements.txt` | 1.0.21; generator 1.0.20 | generator one patch behind |
 | antares-timeseries-generation | generator `requirements.txt` | 0.1.9 | - |
 
@@ -57,6 +58,8 @@ Feature deliveries (reserves, thermal ramping, Parquet) are in the roadmap statu
 | Simulator 10.3 (rc) | `system-for-views.yml` in `views/input/` of the output; legacy component ids lose `_node` / `_link`, spaces become underscores | C12, C4, converter view configs |
 | Simulator 10.3 (rc) | `sum(x)` over a block of a time-constant `x` is scaled by the horizon | GemsPy parity to verify |
 | Web 2.36-2.37 | GEMS storage, API and hybrid launch; 2.37 reads ViewsBuilder views | C2, C3, C13 |
+| craft 0.18 | API mode needs Web 2.36+; studies created through craft are stored in Web's database, so R scripts may not read them | C7, C1: datamanager-generator (API mode), R users |
+| craft `main` | `Output` split into `AntaresOutput` (legacy outputs) and `GemsOutput` (views); the legacy methods leave the base class | C5, C13, C9: user output scripts |
 
 ## User-facing roadmap delivery status
 
@@ -65,8 +68,8 @@ repos on 2026-11-25:
 
 | Item | Status in the repos |
 |---|---|
-| Reserves model (FCR, aFFR, mFRR, RR) | Shipped in Simulator 10.2 and Web; scenarised reserve needs in 10.3 (rc): candidate to move to "delivered" |
-| **GEMS models in hybrid studies, usable with Craft and Web** | Web: storage, API and hybrid launch (2.36-2.37). Craft: not started |
+| Reserves model (FCR, aFFR, mFRR, RR) | Shipped in Simulator 10.2 and Web (craft supports 10.2 except reserves); scenarised reserve needs in 10.3 (rc): candidate to move to "delivered" |
+| **GEMS models in hybrid studies, usable with Craft and Web** | Web: storage, API and hybrid launch (2.36-2.37). Craft: GEMS output views on `main`; GEMS inputs not started |
 | Investment on objects (not only links) | No release yet; the legacy converter added an investment-candidates GEMS library (to verify the link) |
 | Thermal ramp parameters | Simulator 10.3 (rc); Web gates ramp settings on study version 10.3 |
 | New open-source solver to replace Sirius | Not traced in this snapshot (to verify) |
