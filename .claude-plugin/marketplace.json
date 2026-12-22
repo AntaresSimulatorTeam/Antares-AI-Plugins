@@ -27,6 +27,7 @@
       "category": "development",
       "tags": ["antares", "pull-request", "code-review", "workflow"]
     },
+    {
       "name": "antares-jira",
       "source": "./plugins/antares-jira",
       "description": "Prepare Jira tickets and Simu sprint reviews using Jira and Confluence APIs.",
