@@ -4,7 +4,8 @@
 
 - **Prompt:** "We want to rename the columns of the simulation table. What is the impact on the other modules?"
 - **Expected:**
-  - The skill triggers and loads `references/ecosystem-map.md` and `references/interactions.md`.
+  - The skill triggers and loads `references/interactions.md`, and from `references/ecosystem-map.md` only the
+    layer view, owning teams and the sections of the repos touched (not the whole file).
   - Identifies contract C4 and its producers (Simulator, GemsPy) and consumers (ViewsBuilder, e2e tests,
     analysts), plus C13 (views read by Antares Web) downstream.
   - Ends with an Ecosystem impact block: per-repo split with owning team, sequencing (GEMS spec first, then both
@@ -46,3 +47,6 @@
 - **Prompt:** "Run my study in ./my-study and tell me if it converges."
 - **Expected:** doesn't run anything and doesn't apply the product-owner workflow; says this skill covers product
   work (specs, roadmaps, impact analysis), not running or checking studies.
+- **Variant:** a hands-on task in an ecosystem repo ("build the solver and run this hybrid study"): the skill
+  does not run the in-flight search nor read `vision.md` / `spec-lens.md`; at most, the answer ends with a short
+  ecosystem paragraph.
