@@ -2,15 +2,24 @@
 # This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 # If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # Show freshness of the local Andromede ecosystem clones and their doc entry points.
-# Usage: ecosystem_status.sh [--fetch] [ROOT]
+# Usage: ecosystem_status.sh [--fetch] [--only REPO,REPO] [ROOT]
 #   --fetch  run `git fetch` (read-only for the working tree) before computing commits behind origin's default branch
+#   --only   check only these repos (comma-separated names from the list below)
 #   ROOT     directory holding the clones (default: $ANDROMEDE_ROOT or the current directory)
 # Runs on Linux, macOS and Windows (Git Bash / MSYS2 / Cygwin / WSL). Native PowerShell: ecosystem_status.ps1.
 # Only bash and git are required, so it behaves the same whatever coreutils the platform ships.
 set -u
 
 FETCH=0
-if [ "${1:-}" = "--fetch" ]; then FETCH=1; shift; fi
+ONLY=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --fetch) FETCH=1; shift ;;
+    --only) ONLY="${2:-}"; shift 2 || { echo "--only needs a value" >&2; exit 2; } ;;
+    --only=*) ONLY="${1#--only=}"; shift ;;
+    *) break ;;
+  esac
+done
 ROOT="${1:-${ANDROMEDE_ROOT:-$PWD}}"
 
 command -v git >/dev/null 2>&1 || { echo "git not found in PATH" >&2; exit 1; }
@@ -24,6 +33,16 @@ case "$ROOT" in
 esac
 
 REPOS="GEMS GemsPy GEMS-ViewsBuilder Antares_Simulator antares-xpansion antares_craft AntaREST antares-launcher antares-doc antares-datamanager-front antares-datamanager-back antares-datamanager-generator AntaresLegacyModels-to-GEMS-Converter PyPSA-to-GEMS-Converter"
+if [ -n "$ONLY" ]; then
+  selected=""
+  for r in ${ONLY//,/ }; do
+    case " $REPOS " in
+      *" $r "*) selected="$selected $r" ;;
+      *) echo "unknown repo: $r (known: $REPOS)" >&2; exit 2 ;;
+    esac
+  done
+  REPOS="${selected# }"
+fi
 
 # Count output lines in pure bash (no `wc`, whose padding differs between platforms).
 count_lines() { local n=0 line; while IFS= read -r line; do [ -n "$line" ] && n=$((n + 1)); done; echo "$n"; }

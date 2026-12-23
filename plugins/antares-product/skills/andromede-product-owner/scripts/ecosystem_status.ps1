@@ -2,12 +2,15 @@
 # If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 # Show freshness of the local Andromede ecosystem clones and their doc entry points.
 # PowerShell port of ecosystem_status.sh, same output; runs on Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux/macOS).
-# Usage: ecosystem_status.ps1 [-Fetch] [[-Root] ROOT]
+# Usage: ecosystem_status.ps1 [-Fetch] [-Only REPO,REPO] [[-Root] ROOT]
 #   -Fetch  run `git fetch` (read-only for the working tree) before computing commits behind origin's default branch
+#   -Only   check only these repos (names from the list below)
 #   ROOT    directory holding the clones (default: $env:ANDROMEDE_ROOT or the current directory)
 [CmdletBinding()]
 param(
     [switch] $Fetch,
+
+    [string[]] $Only,
 
     [Parameter(Position = 0)]
     [string] $Root
@@ -24,6 +27,13 @@ $repos = @(
     'antares-launcher', 'antares-doc', 'antares-datamanager-front', 'antares-datamanager-back',
     'antares-datamanager-generator', 'AntaresLegacyModels-to-GEMS-Converter', 'PyPSA-to-GEMS-Converter'
 )
+if ($Only) {
+    $selected = @($Only | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+    foreach ($r in $selected) {
+        if ($repos -cnotcontains $r) { throw "unknown repo: $r (known: $($repos -join ' '))" }
+    }
+    $repos = $selected
+}
 
 # Run git in a repo and return its non-empty stdout lines (empty array on failure).
 # ErrorActionPreference is relaxed locally: Windows PowerShell 5.1 turns native stderr into terminating errors under 'Stop'.
