@@ -62,8 +62,9 @@ Current state per repo is in `ecosystem-map.md`; this section keeps only the dir
    (prototype) or Simulator-first (production need). Keep `COMPATIBILITY.md` truthful.
 3. **Hybrid constraints vs language ambitions.** Cross-scenario operators and custom horizons collide with the
    hybrid check (`ecosystem-map.md`). Clarify the target: hybrid, modeler or both.
-4. **Uneven tooling.** Web now handles GEMS end to end on the back-end side, but craft (and therefore the datamanager
-   generator) and Xpansion's study-side tooling remain legacy-only on inputs (craft only starts reading GEMS views).
+4. **Uneven tooling.** Web handles GEMS storage and hybrid launch, but craft (and therefore the datamanager
+  generator) and Xpansion's study-side tooling remain legacy-only on inputs; craft's GEMS output support is tracked
+  in `versions.md`.
    Scripted and generated studies cannot use GEMS through the supported Python API. Each GEMS feature should state its
    tooling story per interface (even "not yet"), and the GEMS "graphical interface" roadmap item should be reconciled
    with what Web ships.
