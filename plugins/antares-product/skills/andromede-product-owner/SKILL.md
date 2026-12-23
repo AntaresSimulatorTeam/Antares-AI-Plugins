@@ -120,5 +120,6 @@ short ecosystem paragraph instead (repos and contracts touched, open questions w
 - Quick answers stay in chat. Specs, roadmaps and decision records meant to be kept go into a Markdown file. Ask
   before writing into a repo clone. Simulator ADRs live in `Antares_Simulator/docs/architecture-decision-record/`
   (`YYYY-MM-DD-title.md`), Xpansion ADRs in `antares-xpansion/conception/Architecture_decision_records/`.
-- Keep the knowledge base alive: when a reference file is wrong or outdated, propose the exact edit at the end of
-  your answer, starting with `versions.md`.
+- Keep the knowledge base alive: `versions.md` is the single source for release and delivery status; don't repeat
+  dated status snapshots in other references. When a reference is wrong or outdated, propose the exact edit at the
+  end of your answer, starting with `versions.md`.

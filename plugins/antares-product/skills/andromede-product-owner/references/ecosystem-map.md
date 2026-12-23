@@ -105,9 +105,8 @@ A repo with no Jira component of its own: name the team above, and ask for the c
 - Role: Python library (PyPI `antares_craft`) to read and edit studies **locally or on an Antares Web server** (one
   object model, mirrors Web naming), variants on Web, launch simulations, read outputs, generate availability time
   series, configure and run Xpansion.
-- GEMS / hybrid support: reading GEMS views from outputs is in progress (`versions.md`); no GEMS inputs (grep,
-  2026-12-17). antares-doc lists "GEMS usable with Antares Craft and Antares Web" as in progress, so this is a known
-  gap.
+- GEMS / hybrid support status, including output views and study inputs, is tracked in `versions.md`. The
+  antares-doc roadmap may lag released capabilities; check it against the version register.
 
 ### AntaREST: Antares Web
 - Role: web API + React UI over Antares studies: study ids and HTTP API, matrix storage, **variant manager**
@@ -132,7 +131,8 @@ A repo with no Jira component of its own: name the team above, and ask for the c
   **roadmap**), `getting-started/`, `tutorials/`, `programmatic/` (Craft, `antares-solver-cli`, `modeler-cli`,
   `antares-xpansion-cli`), `reference/`, `contributing/`.
 - Release notes (`overview/changelogs.md`) are a curated user feed linking to each repo's technical changelog.
-- Gaps (grep, 2026-11-25): no page on GEMS / hybrid beyond the roadmap line and the modeler CLI page.
+- Gaps: no page on GEMS / hybrid beyond the roadmap line and the modeler CLI page; verify against the current docs
+  before relying on this snapshot.
 - Conventions (`AGENTS.md`): one H1 per page, sentence-case headings, every new page in `nav`, 100-char soft line
   limit, `uv sync` + `mkdocs serve`.
 - Any user-visible Simulator / Web / Xpansion / Craft change implies an antares-doc update (release note, tutorial
@@ -142,5 +142,5 @@ A repo with no Jira component of its own: name the team above, and ask for the c
 - `AntaresLegacyModels-to-GEMS-Converter`: legacy study -> GEMS study (area, load, link, renewable, thermal,
   short-term storage) using `antares_legacy_models`. Also hosts the legacy taxonomy, catalogs and view configs
   (`src/antares_gems_converter/{taxonomies,catalogs,views_config}`), the reference for legacy outputs through
-  ViewsBuilder, and an `antares_legacy_investment_candidates` library (new in 2026-11).
+  ViewsBuilder, and an `antares_legacy_investment_candidates` library.
 - `PyPSA-to-GEMS-Converter`: PyPSA network -> GEMS study, using `pypsa_models`; results comparable with PyPSA.
