@@ -127,13 +127,13 @@ Si la skill est invoquée depuis une autre intégration GitHub que Copilot, les 
 
   Si `config.json` existe déjà et que les URL sont inchangées, relancer sans `-JiraUrl` ni `-ConfluenceUrl` : le script réutilise la configuration enregistrée.
 
-- Sous Linux, PowerShell 7 (`pwsh`), `secret-tool` (`libsecret-tools`) et un trousseau Secret Service accessible sont requis. Le script utilise la saisie masquée du terminal et stocke le PAT dans ce trousseau; il ne l'écrit pas dans un fichier. Lancer :
+- Sous Linux, Python 3.10 ou ultérieur, `secret-tool` (`libsecret-tools`) et un trousseau Secret Service accessible sont requis. PowerShell n'est pas nécessaire. Le script utilise la saisie masquée du terminal et stocke le PAT dans ce trousseau; il ne l'écrit pas dans un fichier. Lancer :
 
   ```sh
-  pwsh -File '<skill-dir>/scripts/configure-jira-pat.ps1' -JiraUrl '<url-jira>' -ConfluenceUrl '<url-confluence>'
+  python3 '<skill-dir>/scripts/jira-linux.py' configure-jira --jira-url '<url-jira>' --confluence-url '<url-confluence>'
   ```
 
-- Si `secret-tool` ou le trousseau Linux est indisponible, s'arrêter et expliquer le prérequis; ne pas installer de paquet automatiquement et ne jamais utiliser de fichier en clair comme solution de repli.
+- Si Python 3.10+, `secret-tool` ou le trousseau Linux est indisponible, s'arrêter et expliquer le prérequis; ne pas installer de paquet automatiquement et ne jamais utiliser de fichier en clair comme solution de repli.
 - La configuration valide le PAT avec `/rest/api/2/myself` sur l'URL Jira fournie avant de le stocker et d'enregistrer les URL. Un PAT invalide n'est pas enregistré; un éventuel PAT déjà stocké n'est pas supprimé. Chaque PO configure son propre PAT; ne pas partager le PAT d'un autre utilisateur.
 - Le PAT hérite des droits Jira du compte du PO; ce compte doit pouvoir parcourir le projet `ANT` et y créer des issues. La skill ne contourne pas les permissions du projet.
 - Si le PAT ne peut pas être configuré, s'arrêter et expliquer le blocage; ne pas basculer vers le navigateur.
@@ -162,7 +162,7 @@ Si la skill est invoquée depuis une autre intégration GitHub que Copilot, les 
    }
    ```
 
-   Écrire ces données comme du **JSON brut**, pas comme un hachage PowerShell `[ordered]@{}` contenant des chaînes entre apostrophes. Les apostrophes typographiques (`’`) présentes dans le français peuvent être interprétées comme des délimiteurs de chaîne par PowerShell et faire échouer l'analyse de toute la commande avant l'appel Jira. Utiliser un here-string PowerShell littéral pour le contenu JSON, puis l'écrire explicitement en UTF-8 sans BOM :
+  Écrire ces données comme du **JSON brut** en UTF-8, sans secret. Sous Windows, utiliser un here-string PowerShell littéral pour préserver les apostrophes et accents :
 
    ```powershell
    $jsonText = @'
@@ -171,29 +171,29 @@ Si la skill est invoquée depuis une autre intégration GitHub que Copilot, les 
    [System.IO.File]::WriteAllText($jsonPath, $jsonText, [System.Text.UTF8Encoding]::new($false))
    ```
 
-   Le JSON brut préserve les apostrophes, accents et caractères typographiques sans les interpréter comme du code PowerShell. Le script Jira lit ensuite le fichier avec `ConvertFrom-Json`. Chaque ticket doit contenir un `issueType` exactement égal à `Anomalie`, `User Story` ou `Technical Stories`. `epicKey` peut être omis si chaque ticket fournit la sienne. Pour Plateforme, renseigner les labels validés. Garder ce même fichier jusqu'à la fin du flux.
+  Sous Linux, écrire le même JSON brut dans un fichier UTF-8, par exemple avec un here-document littéral du shell (`cat > <json-temporaire> <<'JSON'`, puis le contenu JSON et le marqueur `JSON`). Chaque ticket doit contenir un `issueType` exactement égal à `Anomalie`, `User Story` ou `Technical Stories`. `epicKey` peut être omis si chaque ticket fournit la sienne. Pour Plateforme, renseigner les labels validés. Garder ce même fichier jusqu'à la fin du flux.
 6. Exécuter le précheck **une seule fois** avant la prévisualisation; c'est le premier appel Jira du parcours normal et il vérifie aussi le PAT. Utiliser la commande correspondant au shell disponible :
 
    ```powershell
    & (Join-Path '<skill-dir>' 'scripts\create-jira-stories.ps1') -InputPath <json-temporaire> -ValidateOnly
    ```
 
-   Sous Linux :
+  Sous Linux, utiliser l'entrée Python :
 
    ```sh
-   pwsh -File '<skill-dir>/scripts/create-jira-stories.ps1' -InputPath <json-temporaire> -ValidateOnly
+  python3 '<skill-dir>/scripts/create-jira-stories.py' --input-path '<json-temporaire>' --validate-only
    ```
 
-   Ce précheck vérifie l'authentification, l'accès aux métadonnées de création pour le projet `ANT`, chaque type sélectionné et ses champs requis, les composants et les Epics. Il ne crée rien. Il ne fait pas de lecture séparée du projet : la clé `ANT` est fixe et les métadonnées de création confirment l'accès nécessaire. Si PowerShell signale une erreur de syntaxe ou si l'écriture du JSON échoue, le script Jira n'a pas été exécuté : corriger uniquement la génération du fichier, puis lancer le précheck. Ne jamais présenter ce cas comme une erreur Jira ni annoncer un précheck réussi. Si le PAT est absent, expliquer au PO : « Créez un PAT personnel dans Jira. Quand vous l'avez, dites-moi que vous êtes prêt; ne le collez pas dans le chat. » Après sa réponse, lancer la configuration locale du PAT selon l'OS; la configuration valide déjà `/rest/api/2/myself`, puis relancer le précheck du même JSON une seule fois. En cas de HTTP 401, demander un nouveau PAT de la même façon, le configurer et retenter le précheck une fois. Ne jamais demander le secret dans la conversation. Pour toute autre erreur d'authentification ou de service, s'arrêter et la rapporter. Si une valeur ou un champ est invalide, corriger seulement le problème identifié puis relancer le précheck; ne pas explorer d'autres routes ni remplacer silencieusement un champ.
+  Ce précheck vérifie l'authentification, l'accès aux métadonnées de création pour le projet `ANT`, chaque type sélectionné et ses champs requis, les composants et les Epics. Il ne crée rien. Il ne fait pas de lecture séparée du projet : la clé `ANT` est fixe et les métadonnées de création confirment l'accès nécessaire. Si la préparation du JSON ou l'exécution locale échoue, le script Jira n'a pas été exécuté : corriger uniquement ce problème, puis lancer le précheck. Ne jamais présenter ce cas comme une erreur Jira ni annoncer un précheck réussi. Si le PAT est absent, expliquer au PO : « Créez un PAT personnel dans Jira. Quand vous l'avez, dites-moi que vous êtes prêt; ne le collez pas dans le chat. » Après sa réponse, lancer la configuration locale du PAT selon l'OS; la configuration valide déjà `/rest/api/2/myself`, puis relancer le précheck du même JSON une seule fois. En cas de HTTP 401, demander un nouveau PAT de la même façon, le configurer et retenter le précheck une fois. Ne jamais demander le secret dans la conversation. Pour toute autre erreur d'authentification ou de service, s'arrêter et la rapporter. Si une valeur ou un champ est invalide, corriger seulement le problème identifié puis relancer le précheck; ne pas explorer d'autres routes ni remplacer silencieusement un champ.
 7. Présenter un aperçu adapté à la taille du lot : pour un ticket, un aperçu concis de ses champs; pour plusieurs, la liste complète des résumés, types et composants avec les descriptions associées. Toujours inclure le nombre, l'équipe, les labels, l'Epic et le reporter attendu (compte associé au PAT). Afficher le type choisi pour chaque ticket, sans demander de confirmation séparée sur ce type. Signaler toute ambiguïté restante; si elle change le contenu fonctionnel, s'arrêter pour faire cadrer la proposition. Demander une seule confirmation explicite pour toute l'exécution avant toute écriture; toute modification du lot après l'aperçu exige une nouvelle confirmation.
-8. Après confirmation, exécuter **une seule fois** le script sans `-ValidateOnly`, avec le même JSON. Sous Windows, utiliser la commande PowerShell; sous Linux, `pwsh -File` avec le chemin à séparateurs `/`. Le script refait ses garde-fous juste avant le premier POST, crée les tickets un par un puis relit chacun pour vérifier le projet, le type, le résumé, la description, le composant, les labels, l'Epic et le reporter. Ne pas relancer le précheck après la confirmation.
+8. Après confirmation, exécuter **une seule fois** le script sans `-ValidateOnly`, avec le même JSON. Sous Windows, utiliser la commande PowerShell; sous Linux, l'entrée Python ci-dessous. Le script refait ses garde-fous juste avant le premier POST, crée les tickets un par un puis relit chacun pour vérifier le projet, le type, le résumé, la description, le composant, les labels, l'Epic et le reporter. Ne pas relancer le précheck après la confirmation.
 
    ```powershell
    & (Join-Path '<skill-dir>' 'scripts\create-jira-stories.ps1') -InputPath <json-temporaire>
    ```
 
    ```sh
-   pwsh -File '<skill-dir>/scripts/create-jira-stories.ps1' -InputPath <json-temporaire>
+  python3 '<skill-dir>/scripts/create-jira-stories.py' --input-path '<json-temporaire>'
    ```
 9. Supprimer le JSON temporaire dans un bloc `finally`, que l'exécution réussisse ou échoue. Ne jamais supprimer ni modifier le fichier PAT.
 10. Rapporter les clés vérifiées et les champs confirmés. En cas d'échec partiel, indiquer les tickets confirmés et ceux dont le résultat est incertain. Si le résultat d'un POST est incertain, rechercher uniquement le résumé concerné par une lecture Jira avant toute décision; ne jamais réessayer automatiquement. Le script expose le statut HTTP et le détail Jira pour faciliter le diagnostic.
@@ -208,10 +208,10 @@ Si le PO demande explicitement de corriger un titre ou une description mal encod
 & (Join-Path '<skill-dir>' 'scripts\create-jira-stories.ps1') -InputPath <json-temporaire> -RepairExisting
 ```
 
-Sous Linux, remplacer l'appel par :
+Sous Linux, utiliser :
 
 ```sh
-pwsh -File '<skill-dir>/scripts/create-jira-stories.ps1' -InputPath <json-temporaire> -RepairExisting
+python3 '<skill-dir>/scripts/create-jira-stories.py' --input-path '<json-temporaire>' --repair-existing
 ```
 
 ## Mettre à jour un ticket existant
@@ -226,7 +226,7 @@ Utiliser ce mode quand le PO demande de réécrire le contenu d'un ticket Antare
 & (Join-Path '<skill-dir>' 'scripts\read-confluence-page.ps1') -Url '<url-confluence>' -OutputPath <fichier-temporaire-txt>
 ```
 
-Sous Linux : `pwsh -File '<skill-dir>/scripts/read-confluence-page.ps1' -Url '<url>' -OutputPath <fichier>`.
+Sous Linux : `python3 '<skill-dir>/scripts/read-confluence-page.py' --url '<url>' --output-path '<fichier>'`.
 
 Formats d'URL acceptés : `?pageId=<id>`, `/pages/<id>/...`, `/display/<ESPACE>/<Titre>`. Supprimer le fichier temporaire une fois le contenu utilisé.
 
@@ -258,12 +258,24 @@ Formats d'URL acceptés : `?pageId=<id>`, `/pages/<id>/...`, `/display/<ESPACE>/
    & (Join-Path '<skill-dir>' 'scripts\create-jira-stories.ps1') -InputPath <json-temporaire> -UpdateExisting -ValidateOnly
    ```
 
+  Sous Linux :
+
+  ```sh
+  python3 '<skill-dir>/scripts/create-jira-stories.py' --input-path '<json-temporaire>' --update-existing --validate-only
+  ```
+
 4. Présenter au PO l'avant/après (au minimum la description, et le titre s'il change), puis demander une seule confirmation explicite avant toute écriture. Si l'état Jira change ensuite, le script refuse l'écriture : relancer le précheck, présenter le nouvel aperçu et demander une nouvelle confirmation.
 5. Après confirmation, exécuter une seule fois sans `-ValidateOnly` :
 
    ```powershell
    & (Join-Path '<skill-dir>' 'scripts\create-jira-stories.ps1') -InputPath <json-temporaire> -UpdateExisting
    ```
+
+  Sous Linux :
+
+  ```sh
+  python3 '<skill-dir>/scripts/create-jira-stories.py' --input-path '<json-temporaire>' --update-existing
+  ```
 
    Le script exige le JSON et son fichier `.approved-preview.json`, vérifie que la proposition et l'état Jira n'ont pas changé depuis l'aperçu, puis relit le ticket après la mise à jour et affiche `UPDATED AND VERIFIED` ou `UNCHANGED`. En cas de conflit, ne pas réutiliser l'ancien aperçu : le PO doit examiner et confirmer un nouvel aperçu avant toute nouvelle écriture.
 6. Supprimer le JSON temporaire, son fichier `.approved-preview.json` et le fichier Confluence temporaire dans un bloc `finally`. Rapporter la clé et les champs modifiés.
